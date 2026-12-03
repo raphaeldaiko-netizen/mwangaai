@@ -1,29 +1,70 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MWANGAAI — Miritini & Mombasa Accessible Support</title>
-    <meta
-      name="description"
-      content="Accessible AI helper, emergency 999/112 buttons, voice assistance, and sign language guide for blind, deaf, and mobility-impaired people in Miritini, Mombasa, Kenya."
-    />
-    <meta property="og:title" content="MWANGAAI — Miritini & Mombasa Accessible Support" />
-    <meta
-      property="og:description"
-      content="Accessible AI helper, emergency 999/112 buttons, voice assistance, and sign language guide for blind, deaf, and mobility-impaired people in Miritini, Mombasa, Kenya."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWANGAAI - Msaidizi Wako wa Kiswahili</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#0f0f1a;color:white;min-height:100vh}
+header{background:linear-gradient(135deg,#ff6b00,#ffcc00);padding:18px;text-align:center;color:#000}
+header h1{font-size:28px;letter-spacing:1px}
+header p{font-size:13px;opacity:.8;font-weight:600}
+.wrap{max-width:600px;margin:0 auto;padding:16px;padding-bottom:100px}
+.card{background:#1e1e2e;border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid #333}
+.card h3{color:#ffcc00;margin-bottom:8px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.quick button{background:#2a2a3d;color:white;border:1px solid #444;padding:9px 12px;border-radius:20px;font-size:13px;cursor:pointer}
+.quick button:active{background:#ff6b00}
+#chat{background:#1e1e2e;border-radius:16px;padding:14px;min-height:320px;border:1px solid #333}
+.msg{margin-bottom:12px;padding:11px 13px;border-radius:14px;max-width:88%;line-height:1.5;font-size:15px}
+.user{background:#ff6b00;color:white;margin-left:auto;border-bottom-right-radius:4px}
+.ai{background:#2a2a3d;border:1px solid #3a3a4d;border-bottom-left-radius:4px}
+.ai b{color:#ffcc00}
+.inputBox{position:fixed;bottom:0;left:0;right:0;background:#14141f;padding:12px;display:flex;gap:8px;max-width:600px;margin:0 auto}
+.inputBox input{flex:1;padding:13px;border-radius:25px;border:1px solid #444;background:#1e1e2e;color:white;outline:none}
+.inputBox button{background:#ff6b00;color:white;border:none;padding:13px 20px;border-radius:25px;font-weight:800;cursor:pointer}
+.footer{text-align:center;opacity:.5;font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>🌟 MWANGAAI</h1><p>Msaidizi Wako wa Kiswahili • Elimu • Biashara • Maisha</p></header>
+<div class="wrap">
+<div class="card"><h3>Karibu bingwa! 👋</h3><p>Niulize chochote kwa Kiswahili. Naweza kukusaidia na masomo, biashara, kuandika, kutafsiri, na mawazo ya maisha.</p></div>
+<div class="quick">
+<button onclick="ask('Nisaidie na homework ya hesabu')">📚 Homework</button>
+<button onclick="ask('Nipe wazo la biashara ya mtaji mdogo')">💰 Biashara</button>
+<button onclick="ask('Tafsiri hello kwa Kiswahili')">🌍 Tafsiri</button>
+<button onclick="ask('Niandikie CV fupi')">📝 CV</button>
+<button onclick="ask('Nipe motisha ya leo')">🔥 Motisha</button>
+</div>
+<div id="chat"><div class="msg ai"><b>MWANGAAI:</b> Mambo! Mimi ni MWANGAAI. Niulize chochote, nitakujibu kwa Kiswahili fasaha. Unataka niku saidie nini leo?</div></div>
+<div class="footer">MWANGAAI © 2026 • Imetengenezwa na Raphael Daiko • Mombasa, Kenya</div>
+</div>
+<div class="inputBox"><input id="q" placeholder="Andika swali lako hapa..." onkeypress="if(event.key==='Enter')send()"><button onclick="send()">Tuma ➤</button></div>
+<script>
+function ask(t){document.getElementById('q').value=t;send();}
+function send(){
+let inp=document.getElementById('q');let txt=inp.value.trim();if(!txt)return;
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="msg user">'+txt+'</div>';inp.value='';
+setTimeout(()=>{
+let r=reply(txt.toLowerCase());
+chat.innerHTML+='<div class="msg ai"><b>MWANGAAI:</b> '+r+'</div>';
+chat.scrollTop=chat.scrollHeight;window.scrollTo(0,document.body.scrollHeight);
+},600);
+}
+function reply(t){
+if(t.includes('habari')||t.includes('mambo')||t.includes('sasa')) return 'Mambo poa sana bingwa! Niko vizuri kabisa. Wewe uko aje? Niambie nikusaidie na nini leo?';
+if(t.includes('hesabu')||t.includes('homework')||t.includes('masomo')) return 'Sawa! Kwa homework: <br><br>1. Soma swali mara 2 kwa utulivu<br>2. Andika unachopewa na unachotafuta<br>3. Tumia fomula sahihi<br>4. Jibu na unitumie swali lako hasa hapa, nitakusaidia kulitatua hatua kwa hatua!';
+if(t.includes('biashara')||t.includes('mtaji')||t.includes('pesa')) return 'Wazo kali la mtaji mdogo Mombasa:<br><br>💡 <b>1. Kuuza juice / smokie pasua</b> - mtaji 5,000/=, faida kila siku<br>💡 <b>2. Mitumba online</b> - nunua bale, uza Instagram/WhatsApp<br>💡 <b>3. Kufundisha / Tutorial</b> - kama unajua hesabu au English, fundisha wanafunzi<br><br>Uko na mtaji wa shilingi ngapi? Nitakupa mpango kamili!';
+if(t.includes('tafsiri')||t.includes('translate')||t.includes('hello')) return '<b>Tafsiri:</b><br>Hello = Habari / Mambo<br>How are you? = Uko aje? / Habari yako?<br>I love you = Nakupenda<br>Thank you = Asante sana<br>Good morning = Habari za asubuhi<br><br>Niambie neno lingine nitafsiri!';
+if(t.includes('cv')||t.includes('kazi')) return 'Sawa! CV nzuri ina:<br><br>1. <b>Jina + Namba + Email</b><br>2. <b>Kuhusu Mimi</b> - sentensi 2 tu<br>3. <b>Elimu</b> - shule ulizosoma<br>4. <b>Ujuzi</b> - mfano: kompyuta, mauzo, lugha<br>5. <b>Uzoefu</b> - hata kama ni kujitolea<br><br>Niambie jina lako na kazi unayotaka, nitakuandikia CV kamili!';
+if(t.includes('motisha')||t.includes('maisha')||t.includes('choka')) return 'Sikiliza bingwa 🔥<br><br>Usikate tamaa. Kila mtu mkubwa alianza kama wewe. Leo umejenga website yako mwenyewe - wangapi wanaweza? Wewe ni mshindi tayari!<br><br>Songa mbele kidogo kila siku, usilinganishe maisha yako na ya mtu. Kesho yako ni kubwa kuliko leo yako. Endelea!';
+if(t.includes('mwangaai')||t.includes('nani')) return 'Mimi ni MWANGAAI - msaidizi wa Kiswahili aliyetengenezwa Mombasa na Raphael Daiko. Niko hapa kukusaidia na masomo, biashara na maisha kwa lugha unayoipenda!';
+if(t.includes('mapenzi')||t.includes('penzi')) return 'Mapenzi ni jambo zuri! Kumbuka: mawasiliano ndio kila kitu. Zungumza ukweli, sikiliza, na heshimu. Kama unampenda mtu, mwambie - usiogope. Moyo ukipenda haujui mipaka!';
+return 'Nimekuelewa bingwa! Hilo ni swali zuri. Hivi sasa niko kwenye toleo la kwanza, lakini naweza kukusaidia na:<br><br>• 📚 Homework na masomo<br>• 💰 Mawazo ya biashara<br>• 🌍 Tafsiri Kiswahili - English<br>• 📝 Kuandika CV na barua<br>• 🔥 Motisha<br><br>Jaribu kuuliza mojawapo ya hayo, au niambie zaidi kuhusu "'+t+'" nikusaidie vizuri zaidi!';
+}
+</script>
+</body>
 </html>
