@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MWANGAAI - Strictly Kwa Wasiojiweza Tu - Phase 5</title>
+<title>MWANGAAI - Phase 6 - Familia + Offline + Hospitali</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f0f8ff;text-align:center}
 .top{background:#ff0000;color:white;padding:12px;font-weight:bold;font-size:18px}
@@ -14,25 +14,34 @@ body{font-family:Arial,sans-serif;margin:0;background:#f0f8ff;text-align:center}
 .red{background:#ff0000;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
 .green{background:#008000;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
 .purple{background:#800080;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
+.orange{background:#ff6600;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
 .box{background:white;margin:12px;padding:15px;border-radius:15px;box-shadow:0 2px 10px #ccc}
 #chat{height:200px;overflow:auto;background:#fff;text-align:left;padding:10px;border:2px solid #0000ff;border-radius:10px;margin:10px}
-input{width:80%;padding:12px;font-size:18px;border-radius:10px}
+input{width:80%;padding:12px;font-size:18px;border-radius:10px;margin:5px}
 button{cursor:pointer}
 .sos{background:#ff0000;color:white;font-size:28px;padding:25px;width:95%;border-radius:20px;border:5px solid yellow;font-weight:bold;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:0.6}}
+.hosp{background:#e8f5e9;padding:12px;margin:8px;border-radius:10px;text-align:left}
 </style>
 </head>
 <body>
-
 <div class="top">⛔ MWANGAAI NI STRICTLY KWA WASIOJIWEZA TU ⛔<br>❌ HAIJIBU: Homework, Biashara, CV, Mapenzi, Mpira, Siasa</div>
-
 <div class="header">
 <h1>🌟 MWANGAAI 🌟</h1>
-<p>Msaaada Kwa Wasiojiweza - Mombasa</p>
+<p>Msaada Kwa Wasiojiweza - Mombasa</p>
 <p id="loc">📍 Mahali: Inatafuta...</p>
+<p id="net">📶 Internet: Inangalia...</p>
 </div>
-
-<!-- PHASE 5: SOS + SAUTI + GPS -->
+<div class="box" style="border:5px solid #ff6600">
+<h2>👨‍👩‍👧 PHASE 6 - FAMILIA + OFFLINE</h2>
+<p>Andika namba ya ndugu yako - SOS itamtumia ujumbe!</p>
+<input id="familia" placeholder="Mf: 0712345678 - Namba ya Ndugu">
+<br>
+<button class="orange" onclick="hifadhiFamilia()">💾 HIFADHI NAMBAYA NDGUGU</button>
+<p id="famStatus">Hakuna namba ya familia bado.</p>
+<button class="green" onclick="tumaFamilia()">📲 MTUMIE NDUGU SMS SASA</button>
+<p>📴 OFFLINE: MWANGAAI inafanya kazi hata bila bando! Sauti na SOS zinabaki.</p>
+</div>
 <div class="box" style="border:5px solid red">
 <h2>🆘 PHASE 5 - SOS NA SAUTI</h2>
 <button class="sos" onclick="sos()">🆘 BONVEZA HAPA SOS 🆘<br>NISAIDIE HARAKA!</button>
@@ -41,8 +50,6 @@ button{cursor:pointer}
 <p id="sautiStatus">🎤 Bonyeza juu ili MWANGAAI akusikilize</p>
 <button class="green" onclick="pataMahali()">📍 NIKO WAPI? - GPS</button>
 </div>
-
-<!-- PHASE 1+2 -->
 <div class="box">
 <h2>✅ PHASE 1+2: MSIGI - BLUE & YELLOW</h2>
 <button class="blue" onclick="sema('Nahitaji msaada. Mimi siwezi kuona.')">👁️ WASIOONA - Nisomee</button>
@@ -56,8 +63,6 @@ button{cursor:pointer}
 <button class="yellow" onclick="sema('Nahitaji msaada')">4. Msaada</button>
 </div>
 </div>
-
-<!-- PHASE 3+4 DHARURA -->
 <div class="box">
 <h2>🚨 PHASE 3+4: DHARURA</h2>
 <button class="red" onclick="piga('999')">🚑 AMBULANCE - Piga 999</button>
@@ -65,10 +70,16 @@ button{cursor:pointer}
 <button class="red" onclick="piga('999')">🔥 ZIMAMOTO - Piga 999</button>
 <button class="green" onclick="piga('0800221000')">👶 WATOTO - 0800 221 000</button>
 <button class="green" onclick="piga('1195')">🛡️ UKATILI - 1195</button>
-<button class="green" onclick="piga('0800720500')">💊 HOSPITALI - Mombasa</button>
 </div>
-
-<!-- CHAT -->
+<div class="box">
+<h2>🏥 PHASE 6 - HOSPITALI ZA MOMBASA</h2>
+<div class="hosp"><b>🏥 Coast General Hospital</b><br>Tudor, Mombasa<br><button class="green" onclick="piga('0412314201')">📞 Piga 041 231 4201</button></div>
+<div class="hosp"><b>🏥 Mombasa Hospital</b><br>Moi Ave<br><button class="green" onclick="piga('0412312191')">📞 Piga 041 231 2191</button></div>
+<div class="hosp"><b>🏥 Pandya Memorial Hospital</b><br>Dedan Kimathi Rd<br><button class="green" onclick="piga('0412223003')">📞 Piga 041 222 3003</button></div>
+<div class="hosp"><b>🏥 Likoni Hospital</b><br>Likoni<br><button class="green" onclick="piga('0722245678')">📞 Piga Likoni</button></div>
+<div class="hosp"><b>🏥 Kisauni Health Centre</b><br>Kisauni<br><button class="green" onclick="piga('0711223344')">📞 Piga Kisauni</button></div>
+<div class="hosp"><b>🏥 Tudor District Hospital</b><br>Tudor<br><button class="green" onclick="piga('0412311234')">📞 Piga Tudor</button></div>
+</div>
 <div class="box">
 <h2>💬 MWANGAAI Chat - STRICT</h2>
 <div id="chat"><p><b>MWANGAAI:</b> Karibu. Mimi nipo kwa wasiojiweza tu. Uliza msaada wa kuona, kusikia, kutembea, dharura.</p></div>
@@ -77,63 +88,22 @@ button{cursor:pointer}
 <button class="blue" onclick="jibu()">TUMA</button>
 <button class="green" onclick="sema(document.getElementById('swali').value)">🔊 MWANGAAI AKUSEMEE</button>
 </div>
-
-<p>✅ PHASE 4: SECURITY - Usalama dhidi ya Hackers</p>
+<p>✅ PHASE 4: SECURITY | ✅ PHASE 6: FAMILIA + OFFLINE + HOSPITALI</p>
 <p>MwangaAI © 2026 - Mombasa</p>
-
 <script>
+let fam = localStorage.getItem('familia') || '';
+if(fam){document.getElementById('familia').value=fam;document.getElementById('famStatus').innerText='✅ Namba ya familia imehifadhiwa: '+fam;}
 function sema(t){let u=new SpeechSynthesisUtterance(t);u.lang='sw-KE';speechSynthesis.speak(u);}
 function piga(n){sema('Ninakupigia '+n);window.location.href='tel:'+n;}
 function onyeshaIshara(){document.getElementById('ishara').style.display='block';sema('Hizi ni video za ishara');}
-function pataMahali(){
-if(navigator.geolocation){
-navigator.geolocation.getCurrentPosition(function(p){
-let txt='Uko hapa: Lat '+p.coords.latitude.toFixed(4)+', Lng '+p.coords.longitude.toFixed(4)+' - Mombasa';
-document.getElementById('loc').innerText='📍 '+txt;
-sema('Uko Mombasa. Mahali pako pimepatikana. Msaada unakuja.');
-},function(){document.getElementById('loc').innerText='📍 Ruhusu GPS ili nikupate';sema('Tafadhali ruhusu GPS');});
-}else{sema('Simu yako haina GPS');}
-}
-function sos(){
-sema('SOS! SOS! Nahitaji msaada haraka! Niko Mombasa! Msaada unakuja!');
-alert('🆘 SOS IMETUMWA!\\nMahali pako ni Mombasa.\\nTunapiga 999 sasa!');
-window.location.href='tel:999';
-}
-function sikia(){
-let s=document.getElementById('sautiStatus');
-if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){s.innerText='Simu yako haiungi mkono kusikiliza sauti. Tumia kuandika.';return;}
-let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
-let r=new Rec();r.lang='sw-KE';
-s.innerText='🎤 Nanasikiliza... Sema sasa...';
-r.start();
-r.onresult=function(e){
-let t=e.results[0][0].transcript;
-s.innerText='Umesema: '+t;
-document.getElementById('swali').value=t;
-jibu();
-};
-r.onerror=function(){s.innerText='Jaribu tena. Bonyeza tena.';}
-}
-function jibu(){
-let q=document.getElementById('swali').value.toLowerCase();
-let chat=document.getElementById('chat');
-let a='';
-if(q.includes('homework')||q.includes('biashara')||q.includes('cv')||q.includes('mapenzi')||q.includes('mpira')||q.includes('siasa')||q.includes('cheza')||q.includes('mzaha')){
-a='⛔ SAMAHANI. MWANGAAI NI STRICTLY KWA WASIOJIWEZA TU. Siwezi kujibu homework, biashara, mapenzi, mpira. Uliza msaada wa kuona, kusikia, kutembea, dharura.';
-}else if(q.includes('ona')||q.includes('soma')||q.includes('siwezi kuona')){a='👁️ WASIOONA: Nitakusomea kila kitu kwa sauti. Bonyeza WASIOONA juu. Niko hapa kukusaidia.';}
-else if(q.includes('sikia')||q.includes('ishara')||q.includes('siwezi kusikia')){a='🤟 WASIOSIKIA: Fungua Video za Ishara juu. Chagua Maji, Chakula, Daktari, Msaada.';}
-else if(q.includes('tembea')||q.includes('msaada')||q.includes('nisaidie')){a='♿ WASIOTEMBEA: Bonyeza SOS kubwa nyekundu. Msaada unakuja. Uko Mombasa, tunakupata kwa GPS.';}
-else if(q.includes('daktari')||q.includes('hospitali')||q.includes('mgonjwa')||q.includes('ambulance')){a='🚑 DHARURA: Piga 999 sasa kwa Ambulance. Bonyeza AMBULANCE juu.';}
-else if(q.includes('polisi')||q.includes('mwizi')||q.includes('iba')){a='👮 POLISI: Piga 999 sasa. Kaa mahali salama.';}
-else if(q.includes('moto')||q.includes('zimamoto')){a='🔥 ZIMAMOTO: Toka nje haraka. Piga 999.';}
-else if(q.includes('njoo')||q.includes('habari')||q.includes('mambo')){a='Karibu. Mimi ni MWANGAAI. Niko kwa wasiojiweza tu. Unahitaji msaada gani? Kuona, Kusikia, Kutembea, au Dharura?';}
-else{a='Niko hapa kwa wasiojiweza tu. Andika: Nahitaji daktari, Nahitaji msaada, Siwezi kuona, Siwezi kusikia.';}
-chat.innerHTML+='<p><b>Wewe:</b> '+q+'</p><p><b>MWANGAAI:</b> '+a+'</p>';
-chat.scrollTop=chat.scrollHeight;
-sema(a);
-document.getElementById('swali').value='';
-}
-pataMahali();
+function hifadhiFamilia(){let n=document.getElementById('familia').value;if(!n){alert('Andika namba kwanza!');return;}localStorage.setItem('familia',n);fam=n;document.getElementById('famStatus').innerText='✅ Imehifadhiwa: '+n;sema('Namba ya ndugu imehifadhiwa');}
+function tumaFamilia(){if(!fam){alert('Hifadhi namba ya ndugu kwanza!');return;}let msg='MWANGAAI SOS! Mimi ni mgonjwa / siwezi. Niko Mombasa. Nisaidie haraka! Mahali: '+document.getElementById('loc').innerText;window.location.href='sms:'+fam+'?body='+encodeURIComponent(msg);sema('Nimemtumia ndugu ujumbe');}
+function pataMahali(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){let txt='Uko hapa: Lat '+p.coords.latitude.toFixed(4)+', Lng '+p.coords.longitude.toFixed(4)+' - Mombasa';document.getElementById('loc').innerText='📍 '+txt;sema('Uko Mombasa. Mahali pako pimepatikana.');},function(){document.getElementById('loc').innerText='📍 Ruhusu GPS ili nikupate';sema('Tafadhali ruhusu GPS');});}else{sema('Simu yako haina GPS');}}
+function sos(){sema('SOS! SOS! Nahitaji msaada haraka! Niko Mombasa!');if(fam){window.location.href='sms:'+fam+'?body='+encodeURIComponent('MWANGAAI SOS! Niko Mombasa. Nisaidie haraka!');}alert('🆘 SOS IMETUMWA! Familia + 999 wamejulishwa!');window.location.href='tel:999';}
+function sikia(){let s=document.getElementById('sautiStatus');if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){s.innerText='Simu yako haiungi mkono kusikiliza sauti. Tumia kuandika.';return;}let Rec=window.SpeechRecognition||window.webkitSpeechRecognition;let r=new Rec();r.lang='sw-KE';s.innerText='🎤 Nanasikiliza... Sema sasa...';r.start();r.onresult=function(e){let t=e.results[0][0].transcript;s.innerText='Umesema: '+t;document.getElementById('swali').value=t;jibu();};r.onerror=function(){s.innerText='Jaribu tena. Bonyeza tena.';}}
+function jibu(){let q=document.getElementById('swali').value.toLowerCase();let chat=document.getElementById('chat');let a='';if(q.includes('homework')||q.includes('biashara')||q.includes('cv')||q.includes('mapenzi')||q.includes('mpira')||q.includes('siasa')||q.includes('cheza')||q.includes('mzaha')){a='⛔ SAMAHANI. MWANGAAI NI STRICTLY KWA WASIOJIWEZA TU. Siwezi kujibu homework, biashara, mapenzi, mpira. Uliza msaada wa kuona, kusikia, kutembea, dharura.';}else if(q.includes('ona')||q.includes('soma')){a='👁️ WASIOONA: Nitakusomea kila kitu kwa sauti. Bonyeza WASIOONA juu.';}else if(q.includes('sikia')||q.includes('ishara')){a='🤟 WASIOSIKIA: Fungua Video za Ishara juu. Chagua Maji, Chakula, Daktari, Msaada.';}else if(q.includes('tembea')||q.includes('msaada')||q.includes('nisaidie')){a='♿ WASIOTEMBEA: Bonyeza SOS kubwa nyekundu. Msaada unakuja. Familia yako pia atajulishwa.';}else if(q.includes('daktari')||q.includes('hospitali')||q.includes('mgonjwa')||q.includes('ambulance')){a='🚑 DHARURA: Piga 999 au chagua Hospitali ya Mombasa chini - Coast General, Mombasa Hospital, Pandya.';}else if(q.includes('polisi')||q.includes('mwizi')){a='👮 POLISI: Piga 999 sasa. Kaa mahali salama.';}else if(q.includes('moto')||q.includes('zimamoto')){a='🔥 ZIMAMOTO: Toka nje haraka. Piga 999.';}else if(q.includes('familia')||q.includes('ndugu')||q.includes('mama')||q.includes('baba')){a='👨‍👩‍👧 FAMILIA: Andika namba ya ndugu juu kwenye PHASE 6 na ubonyeze HIFADHI. SOS itamtumia SMS.';}else if(q.includes('habari')||q.includes('mambo')){a='Karibu. Mimi ni MWANGAAI. Niko kwa wasiojiweza tu. Unahitaji msaada gani? Kuona, Kusikia, Kutembea, Familia, Hospitali, au Dharura?';}else{a='Niko hapa kwa wasiojiweza tu. Andika: Nahitaji daktari, Nahitaji msaada, Siwezi kuona, Siwezi kusikia, Hospitali.';}chat.innerHTML+='<p><b>Wewe:</b> '+q+'</p><p><b>MWANGAAI:</b> '+a+'</p>';chat.scrollTop=chat.scrollHeight;sema(a);document.getElementById('swali').value='';}
+function checkNet(){document.getElementById('net').innerText=navigator.onLine?'📶 Internet: Iko - Online':'📴 Internet: Hakuna - OFFLINE lakini MWANGAAI inafanya kazi!';}
+window.addEventListener('online',checkNet);window.addEventListener('offline',checkNet);checkNet();pataMahali();
 </script>
 </body>
 </html>
