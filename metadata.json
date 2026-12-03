@@ -1,0 +1,6 @@
+{
+  "name": "MWANGAAI",
+  "description": "Accessible AI helper, emergency buttons, sign language video guide, and local Mombasa support for blind, deaf, and mobility-impaired residents in Miritini, Kenya.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
