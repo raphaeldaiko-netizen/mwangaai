@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWANGAAI - Phase 9</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f0f8ff;text-align:center}
+.top{background:#ff0000;color:white;padding:12px;font-weight:bold;font-size:18px}
+.header{background:#0000ff;color:white;padding:20px}
+.header h1{font-size:32px;margin:5px}
+.blue{background:#0000ff;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
+.yellow{background:#ffff00;color:black;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%;font-weight:bold}
+.red{background:#ff0000;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
+.green{background:#008000;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
+.purple{background:#800080;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
+.orange{background:#ff6600;color:white;padding:18px;margin:10px;border-radius:15px;font-size:20px;border:none;width:90%}
+.whatsapp{background:#25D366;color:white;padding:18px;margin:10px;border-radius:15px;font-size:22px;border:none;width:90%;font-weight:bold}
+.langBtn{background:white;color:#0000ff;padding:10px 20px;border-radius:20px;font-size:18px;font-weight:bold;border:3px solid #ffff00}
+.foodBtn{background:#ff9800;color:white;padding:20px;margin:10px;border-radius:15px;font-size:22px;border:none;width:90%;font-weight:bold}
+.waterBtn{background:#00bcd4;color:white;padding:20px;margin:10px;border-radius:15px;font-size:22px;border:none;width:90%;font-weight:bold}
+.wazeeBtn{background:#795548;color:white;padding:20px;margin:10px;border-radius:15px;font-size:22px;border:none;width:90%;font-weight:bold}
+.watotoBtn{background:#ff4081;color:white;padding:20px;margin:10px;border-radius:15px;font-size:22px;border:none;width:90%;font-weight:bold}
+.box{background:white;margin:12px;padding:15px;border-radius:15px;box-shadow:0 2px 10px #ccc}
+#chat{height:200px;overflow:auto;background:#fff;text-align:left;padding:10px;border:2px solid #0000ff;border-radius:10px;margin:10px}
+input{width:80%;padding:12px;font-size:18px;border-radius:10px;margin:5px}
+button{cursor:pointer}
+.sos{background:#ff0000;color:white;font-size:28px;padding:25px;width:95%;border-radius:20px;border:5px solid yellow;font-weight:bold;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0.6}}
+.hosp{background:#e8f5e9;padding:12px;margin:8px;border-radius:10px;text-align:left}
+.kadi{background:#fff3cd;border:3px solid #ff9800;padding:15px;border-radius:15px;text-align:left;margin:10px}
+iframe{width:95%;height:200px;border-radius:10px;margin:5px}
+</style>
+</head>
+<body>
+<div class="top">⛔ MWANGAAI NI STRICTLY KWA WASIOJIWEZA TU ⛔<br>❌ HAIJIBU: Homework, Biashara, CV, Mapenzi, Mpira, Siasa</div>
+<div class="header">
+<h1>🌟 MWANGAAI 🌟</h1>
+<p>Msaada Kwa Wasiojiweza - Mombasa</p>
+<p id="loc">📍 Mahali: Inatafuta...</p>
+<p id="net">📶 Internet: Inangalia...</p>
+<button class="langBtn" onclick="badiliLugha()">🌍 SW / EN - BADILI LUGHA</button>
+<p id="langStatus">Lugha: Kiswahili</p>
+</div>
+<div class="box" style="border:5px solid #795548">
+<h2>👵👶 PHASE 9 - WAZEE + WATOTO</h2>
+<button class="wazeeBtn" onclick="tumaWazee()">👵 MIMI NI MZEE<br>Nahitaji Msaada Haraka!</button>
+<button class="watotoBtn" onclick="tumaWatoto()">👶 MTOTO ANASAIDIA<br>Mtoto Anahitaji Msaada!</button>
+<button class="wazeeBtn" style="background:#607d8b" onclick="tumaKuanguka()">🚨 MZEE AMEANGUKA!<br>Anahitaji Daktari Haraka!</button>
+<button class="watotoBtn" style="background:#ff9800" onclick="tumaMtotoMgongo()">🤒 MTOTO MGONJWA<br>Anahitaji Daktari!</button>
+<p id="wazeeStatus">Bonyeza Mzee / Mtoto</p>
+</div>
+<div class="box" style="border:5px solid #ff9800">
+<h2>🍲 PHASE 8 - CHAKULA + MAJI + DAWA + KADI</h2>
+<button class="foodBtn" onclick="tumaChakula()">🍲 NAHITAJI CHAKULA<br>Nipe Chakula Haraka!</button>
+<button class="waterBtn" onclick="tumaMaji()">💧 NAHITAJI MAJI<br>Nina Kiu Sana!</button>
+<button class="foodBtn" style="background:#9c27b0" onclick="tumaDawa()">💊 NAHITAJI DAWA<br>Dawa Zangu Zimeisha!</button>
+<p id="foodStatus">Bonyeza Chakula / Maji / Dawa</p>
+</div>
+<div class="box" style="border:5px solid #0000ff">
+<h2>🪪 KADI YA MGONJWA - ONYESHA DAKTARI</h2>
+<input id="jina" placeholder="Jina lako - Mf: Asha / Babu Juma">
+<input id="umri" placeholder="Umri - Mf: 75 (Mzee) / 5 (Mtoto)">
+<input id="ugonjwa" placeholder="Ugonjwa - Mf: Kisukari / Pressure">
+<input id="dawa" placeholder="Dawa unazotumia - Mf: Panadol, Insulin">
+<input id="damu" placeholder="Kundi la Damu - Mf: O+, A+">
+<br>
+<button class="blue" onclick="hifadhiKadi()">💾 HIFADHI KADI YANGU</button>
+<div id="kadiOnyesha" class="kadi" style="display:none"></div>
+<button class="green" onclick="tumaKadiWhatsApp()">💚 TUMA KADI KWA WHATSAPP</button>
+</div>
+<div class="box" style="border:5px solid #25D366">
+<h2>💚 PHASE 7 - WHATSAPP + VIDEO + LUGHA</h2>
+<button class="whatsapp" onclick="tumaWhatsApp()">💚 SOS KWA WHATSAPP - NDUGU</button>
+<button class="whatsapp" onclick="tumaWhatsApp999()">💚 WHATSAPP DHARURA 999</button>
+</div>
+<div class="box" style="border:5px solid #ff6600">
+<h2>👨‍👩‍👧 PHASE 6 - FAMILIA + OFFLINE</h2>
+<input id="familia" placeholder="Mf: 0712345678 - Namba ya Ndugu">
+<br>
+<button class="orange" onclick="hifadhiFamilia()">💾 HIFADHI NAMBAYA NDUGU</button>
+<p id="famStatus">Hakuna namba ya familia bado.</p>
+<button class="green" onclick="tumaFamilia()">📲 MTUMIE NDUGU SMS SASA</button>
+</div>
+<div class="box" style="border:5px solid red">
+<h2>🆘 PHASE 5 - SOS NA SAUTI</h2>
+<button class="sos" onclick="sos()">🆘 BONVEZA HAPA SOS 🆘<br>NISAIDIE HARAKA!</button>
+<br><br>
+<button class="purple" onclick="sikia()">🎤 MWANGAAI ANASIKILIZA<br>Sema: NISAIDIE</button>
+<p id="sautiStatus">🎤 Bonyeza juu ili MWANGAAI akusikilize</p>
+<button class="green" onclick="pataMahali()">📍 NIKO WAPI? - GPS</button>
+</div>
+<div class="box">
+<h2>✅ PHASE 1+2: MSIGI - BLUE & YELLOW</h2>
+<button class="blue" onclick="sema('Nahitaji msaada. Mimi siwezi kuona.')">👁️ WASIOONA - Nisomee</button>
+<button class="yellow" onclick="onyeshaIshara()">🤟 WASIOSIKIA - Video za Ishara</button>
+<button class="blue" onclick="sema('Nahitaji msaada. Mimi siwezi kutembea. Niko hapa.')">♿ WASIOTEMBEA - Ninahitaji Msaada</button>
+<div id="ishara" style="display:none">
+<p>🤟 Video Halisi za Ishara</p>
+<button class="yellow" onclick="sema('Nahitaji maji')">1. Maji</button>
+<button class="yellow" onclick="sema('Nahitaji chakula')">2. Chakula</button>
+<button class="yellow" onclick="sema('Nahitaji daktari')">3. Daktari</button>
+<button class="yellow" onclick="sema('Nahitaji msaada')">4. Msaada</button>
+<p>🎥 Video 1:</p>
+<iframe src="https://www.youtube.com/embed/1p-8o1rD4u8" allowfullscreen></iframe>
+<p>🎥 Video 2:</p>
+<iframe src="https://www.youtube.com/embed/0Fcwz0g3_Cw" allowfullscreen></iframe>
+</div>
+</div>
+<div class="box">
+<h2>🚨 PHASE 3+4: DHARURA</h2>
+<button class="red" onclick="piga('999')">🚑 AMBULANCE - Piga 999</button>
+<button class="red" onclick="piga('999')">👮 POLISI - Piga 999</button>
+<button class="red" onclick="piga('999')">🔥 ZIMAMOTO - Piga 999</
